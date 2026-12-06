@@ -1,0 +1,123 @@
+/* Alpenglow Summer Academy – custom styles on top of Bootstrap 5.3 (mobile-first)
+   Palette: forest green, burgundy, wood brown, parchment. Fonts: Alfa Slab One (titles), Times New Roman (text), Caveat (handwriting). */
+:root {
+  --green: #2f5233;
+  --green-dark: #1f3a26;
+  --burgundy: #7a1f2b;
+  --burgundy-dark: #5b1520;
+  --brown: #8a5a33;
+  --brown-dark: #4a2e1a;
+  --tan: #d9b98a;
+  --parchment: #f5efe4;
+  --text: #2a2a24;
+  --bs-body-font-family: "Times New Roman", Times, Georgia, serif;
+  --title-font: "Alfa Slab One", "Rockwell", "Georgia", serif;
+  --bs-body-color: var(--text);
+  --bs-link-color: var(--burgundy);
+  --bs-link-hover-color: var(--burgundy-dark);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { font-size: 1.1rem; }
+h3, h4, .nav-link, .btn { font-family: "Times New Roman", Times, Georgia, serif; }
+h1, h2, .brand-name { font-family: var(--title-font); font-weight: 400; }
+h2, h3, h4 { color: var(--green); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+h2 { font-size: clamp(1.45rem, 4vw, 2.05rem); font-weight: 400; }
+.script { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-weight: 700; }
+.lead { line-height: 1.65; }
+.section { padding: 3.5rem 0; }
+@media (min-width: 992px) { .section { padding: 5.5rem 0; } }
+.measure { max-width: 40rem; }
+.rule { width: 70px; height: 4px; background: var(--brown); border: 0; margin: 1rem 0 1.5rem; opacity: 1; }
+.text-center .rule { margin-left: auto; margin-right: auto; }
+
+/* Buttons */
+.btn { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: .4rem; }
+.btn-red { background: var(--burgundy); color: #fff; border: 0; }
+.btn-red:hover, .btn-red:focus-visible { background: var(--burgundy-dark); color: #fff; }
+.btn-gold { background: var(--tan); color: var(--brown-dark); border: 0; }
+.btn-gold:hover, .btn-gold:focus-visible { background: #ecd3a8; color: var(--brown-dark); }
+.btn-outline-red { border: 2px solid var(--burgundy); color: var(--burgundy); }
+.btn-outline-red:hover, .btn-outline-red:focus-visible { background: var(--burgundy); color: #fff; }
+a:focus-visible, .btn:focus-visible, .nav-link:focus-visible, button:focus-visible { outline: 3px solid var(--brown); outline-offset: 2px; }
+
+/* Top bar */
+.topbar { background: var(--green); color: #fff; font-size: .85rem; }
+.topbar a { color: #fff; text-decoration: none; margin-left: .9rem; }
+.topbar a:hover, .topbar a:focus-visible { color: var(--tan); }
+
+/* Navbar */
+.site-header { position: relative; background: #fff; }
+.swoosh { position: absolute; left: 0; top: 0; width: 90px; height: 130px; z-index: 2; pointer-events: none; }
+.site-nav { background: #fff; padding-top: .6rem; padding-bottom: .6rem; }
+.navbar-brand { display: flex; align-items: center; gap: .6rem; }
+.navbar-brand svg { flex: none; }
+.brand-text { line-height: 1.05; }
+.brand-name { display: block; font-weight: 400; color: var(--green); letter-spacing: .06em; font-size: 1.15rem; text-transform: uppercase; }
+.brand-tag { display: block; color: var(--burgundy); font-size: 1.35rem; }
+.site-nav .nav-link { color: var(--text); font-weight: 700; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; padding: .6rem .8rem; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus-visible { color: var(--burgundy); }
+@media (min-width: 992px) { .site-nav .container { padding-left: 4.5rem; } }
+
+/* Hero */
+.hero-wrap { max-width: 1400px; margin: 0 auto; padding: 0 .75rem; }
+.hero {
+  border-radius: 2rem 2rem 0 0;
+  min-height: 72vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 3rem 1rem; color: #fff;
+  background: linear-gradient(rgba(20, 34, 24, .45), rgba(20, 34, 24, .55)), #2f5233 url("../images/hero.svg") center / cover no-repeat;
+}
+.hero-sub { color: var(--tan); font-weight: 700; font-size: clamp(1.05rem, 3.4vw, 1.9rem); letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,.5); font-family: "Times New Roman", Times, Georgia, serif; }
+.hero h1 { color: #fff; font-weight: 400; font-size: clamp(2.5rem, 11vw, 5.4rem); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 3px 10px rgba(0,0,0,.5); margin: .2rem 0 1.2rem; }
+.ribbon { display: inline-block; max-width: 100%; background: var(--burgundy); color: #fff; font-size: clamp(1.4rem, 4.4vw, 2.5rem); padding: .3rem 1.4rem; line-height: 1.25; }
+.hero-place { font-family: "Times New Roman", Times, Georgia, serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 1.2rem 0 1.4rem; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+
+/* Feature panel under hero */
+.panel { background: var(--parchment); border-radius: 0 0 2rem 2rem; padding: 2.5rem 1.25rem; }
+.feature { text-align: center; padding: .5rem .75rem; }
+.feature i { font-size: 2.4rem; color: var(--brown); display: block; margin-bottom: .75rem; }
+.feature h3 { color: var(--text); font-size: .95rem; letter-spacing: .05em; }
+.feature p { margin-bottom: 0; }
+
+/* Program cards */
+.program-card { border: 1px solid #e4d6bf; border-top: 5px solid var(--green); border-radius: .75rem; box-shadow: 0 2px 10px rgba(74, 46, 26, .1); background: #fffdf8; }
+.program-card i { font-size: 2.2rem; color: var(--burgundy); }
+.program-card .card-title { font-size: 1.1rem; }
+.program-meta { font-size: .9rem; color: #6b5a4c; }
+
+/* Counters */
+.counters { background: var(--green); color: #fff; }
+.counter-num { font-family: "Times New Roman", Times, Georgia, serif; font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--tan); line-height: 1; }
+.counter-label { margin-top: .4rem; letter-spacing: .03em; }
+
+/* Gallery */
+.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: .75rem; }
+.gallery figure { margin: 0; position: relative; }
+.gallery figcaption { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; background: rgba(74, 46, 26, .88); color: #fff; font-size: .85rem; padding: .3rem .6rem; border-radius: .35rem; }
+
+/* Testimonials */
+.stories { background: var(--parchment); }
+.stories blockquote { font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.6; max-width: 40rem; margin: 0 auto; }
+.stories .who { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; color: var(--burgundy); }
+.carousel-indicators [data-bs-target] { background-color: var(--green); }
+.carousel-control-prev, .carousel-control-next { width: 12%; }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(1) brightness(.3); }
+
+/* Accordion */
+.accordion { --bs-accordion-active-bg: var(--parchment); --bs-accordion-active-color: var(--green); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(138, 90, 51, .4); }
+.accordion-button { font-weight: 700; }
+
+/* Apply */
+.apply { background: var(--tan); }
+.apply h2 { color: var(--green-dark); }
+
+/* Footer */
+.site-footer { background: var(--green-dark); color: #e2dccc; }
+.site-footer h3 { color: var(--tan); font-size: 1rem; }
+.site-footer a { color: #e2dccc; text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--tan); }
+.social a { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 50%; background: #2f5233; font-size: 1.15rem; margin-right: .4rem; }
+.social a:hover, .social a:focus-visible { background: var(--tan); color: var(--brown-dark); }
+.map-frame { border: 0; width: 100%; height: 260px; border-radius: .5rem; }
